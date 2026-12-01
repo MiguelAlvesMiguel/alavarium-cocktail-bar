@@ -2,12 +2,12 @@
 <html lang="pt-PT">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="icon" type="image/png" href="/favicon-64.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0a0a" />
-    <title>Alavarium Cocktail Bar — Aveiro, Portugal</title>
-    <meta name="description" content="Alavarium Cocktail & Wine Bar em Aveiro. Cocktails autorais, vinhos selecionados e noites inesquecíveis." />
-    <meta property="og:title" content="Alavarium Cocktail Bar — Aveiro" />
+    <meta name="theme-color" content="#0b0a09" />
+    <title>Alavarium Cocktail Bar · Aveiro, Portugal</title>
+    <meta name="description" content="Alavarium Cocktail &amp; Wine Bar em Aveiro. Cocktails autorais, vinhos selecionados e noites inesquecíveis." />
+    <meta property="og:title" content="Alavarium Cocktail Bar · Aveiro" />
     <meta property="og:description" content="Cocktails autorais. Vinhos selecionados. Ambiente intimista no coração de Aveiro." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://alavariumbar.pt/og.jpg" />
@@ -48,19 +48,28 @@
       ]
     }
     </script>
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/playfairdisplay-nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgA.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/dmsans-rP2Hp2ywxg089UriCZOIHQ.woff2" crossorigin />
+    <style>
+      html{background:#0b0a09}
+      #abertura{position:fixed;inset:0;z-index:100;background:#0b0a09;overflow:hidden;display:none}
+      html.abrindo #abertura{display:grid;place-items:center}
+      html.abrindo{overflow:hidden}
+    </style>
+    <script>
+      // The opening only plays on the homepage. A safety net lifts it if anything goes wrong.
+      (function () {
+        var d = document.documentElement; d.classList.add('js');
+        var q = new URLSearchParams(location.search);
+        if (location.pathname === '/' && q.get('abertura') !== '0' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('abrindo');
+          setTimeout(function () { if (d.classList.contains('abrindo')) { d.classList.add('revelar', 'pousou'); d.classList.remove('abrindo'); var a = document.getElementById('abertura'); if (a) a.remove(); } }, 12000);
+        }
+      })();
+    </script>
   </head>
   <body>
+    <div id="abertura" aria-hidden="true"></div>
     <!-- Netlify parses this at deploy to enable Forms for the SPA. -->
-    <form
-      name="site-inquiry"
-      method="POST"
-      data-netlify="true"
-      data-netlify-honeypot="bot-field"
-      style="display: none"
-      aria-hidden="true"
-    >
+    <form name="site-inquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" style="display: none" aria-hidden="true">
       <input type="text" name="inquiry-name" />
       <input type="email" name="email" />
       <textarea name="message"></textarea>

@@ -1,4 +1,4 @@
-import type { Lang } from '../i18n/translations'
+import type { Lang } from '../i18n'
 
 export interface MenuItem {
   name: { pt: string; en: string }

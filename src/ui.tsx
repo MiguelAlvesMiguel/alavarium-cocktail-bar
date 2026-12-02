@@ -220,11 +220,24 @@ export function LazyVideo({ src, poster, className }: { src: string; poster: str
   return <video ref={ref} poster={poster} muted loop playsInline preload="none" className={className} aria-hidden="true" />
 }
 /* ───────────── gallery ───────────── */
-export type Media = { kind: 'img'; n: string; w: number; h: number } | { kind: 'video'; n: string }
+// c/r = columns/rows the tile takes in the 12-column desktop mosaic; wide = landscape tile on phones
+type Tile = { c: number; r: number; wide?: boolean }
+export type Media = ({ kind: 'img'; n: string; w: number; h: number } | { kind: 'video'; n: string }) & Partial<Tile>
+// every photo the site can use: g = the bar's Instagram, m = its Google Maps listing (full resolution)
+export const POOL: Extract<Media, { kind: 'img' }>[] = [
+  { kind: 'img', n: 'g01', w: 1200, h: 1473 }, { kind: 'img', n: 'g02', w: 962, h: 1202 }, { kind: 'img', n: 'g03', w: 1080, h: 1350 },
+  { kind: 'img', n: 'g04', w: 1200, h: 1500 }, { kind: 'img', n: 'g05', w: 1200, h: 1500 }, { kind: 'img', n: 'g06', w: 1200, h: 1200 },
+  { kind: 'img', n: 'g07', w: 1200, h: 1500 }, { kind: 'img', n: 'g08', w: 1200, h: 1600 },
+  { kind: 'img', n: 'm01', w: 1600, h: 1200 }, { kind: 'img', n: 'm03', w: 1600, h: 1205 }, { kind: 'img', n: 'm04', w: 1600, h: 1067 },
+  { kind: 'img', n: 'm05', w: 1440, h: 810 }, { kind: 'img', n: 'm06', w: 1600, h: 2133 }, { kind: 'img', n: 'm07', w: 1600, h: 2133 }, { kind: 'img', n: 'm10', w: 1600, h: 900 },
+]
+const at = (n: string, t: Tile): Media => ({ ...POOL.find((p) => p.n === n)!, ...t })
+// the gallery, in mosaic order (rows of 12 columns: 8+4, 3+6+3, 5+3+4, 6+3+3)
 export const MEDIA: Media[] = [
-  { kind: 'img', n: 'g01', w: 1200, h: 1473 }, { kind: 'img', n: 'g02', w: 962, h: 1202 }, { kind: 'video', n: 'v1' }, { kind: 'img', n: 'g03', w: 1080, h: 1350 },
-  { kind: 'img', n: 'g04', w: 1200, h: 1500 }, { kind: 'img', n: 'g05', w: 1200, h: 1500 }, { kind: 'img', n: 'g06', w: 1200, h: 1200 }, { kind: 'video', n: 'v2' },
-  { kind: 'img', n: 'g07', w: 1200, h: 1500 }, { kind: 'img', n: 'g08', w: 1200, h: 1600 }, { kind: 'img', n: 'g09', w: 1200, h: 1600 }, { kind: 'img', n: 'g10', w: 1200, h: 1500 },
+  at('m01', { c: 8, r: 4, wide: true }), at('g01', { c: 4, r: 4 }),
+  at('m07', { c: 3, r: 4 }), at('m04', { c: 6, r: 4, wide: true }), { kind: 'video', n: 'v1', c: 3, r: 4 },
+  at('m05', { c: 5, r: 3, wide: true }), at('g03', { c: 3, r: 3 }), at('m10', { c: 4, r: 3, wide: true }),
+  at('m03', { c: 6, r: 3, wide: true }), at('g05', { c: 3, r: 3 }), at('m06', { c: 3, r: 3 }),
 ]
 export const big = (m: Media) => (m.kind === 'img' ? `/img/${m.n}-${m.w}.webp` : `/video/${m.n}.mp4`)
 

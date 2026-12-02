@@ -4,16 +4,16 @@ import { menuCategories, tr } from './data/menu'
 import { reviews } from './data/reviews'
 import { FACEBOOK, INSTAGRAM, MAPS, MAP_EMBED, PHONE_DISPLAY, PHONE_TEL, TRIPADVISOR, openState } from './data/site'
 import { markSvg } from './mark'
-import { ContactForm, I, LazyVideo, Lightbox, Link, MEDIA, OpenPill, big, type Media } from './ui'
+import { ContactForm, I, LazyVideo, Lightbox, Link, MEDIA, OpenPill, POOL, big } from './ui'
 
 type Go = (t: string) => void
-const img = (n: string) => MEDIA.find((m) => m.n === n) as Extract<Media, { kind: 'img' }>
+const img = (n: string) => POOL.find((m) => m.n === n)!
 
 /* ───────────── hero: the words on the dark, the bar's own photos rolling beside them ───────────── */
 const REELS = [
-  ['g03', 'g05', 'g01', 'g08', 'g07'],
-  ['g02', 'g04', 'g09', 'g10', 'g06'],
-  ['g07', 'g01', 'g04', 'g03', 'g05'],
+  ['m07', 'g03', 'm04', 'g01', 'm06'],
+  ['g02', 'm01', 'g05', 'm10', 'g08'],
+  ['m06', 'g04', 'm03', 'g07', 'm07'],
 ]
 
 function Reel({ names, i }: { names: string[]; i: number }) {
@@ -128,7 +128,7 @@ export function MenuList({ id, cols = false }: { id: string; cols?: boolean }) {
 }
 
 // One photo of the house per chapter of the menu. Decorative: the photos carry no caption and name no drink.
-const CAT_PHOTO: Record<string, string> = { classicos: 'g03', autorais: 'g01', 'sem-alcool': 'g02', vinhos: 'g05', spirits: 'g04', bebidas: 'g07' }
+const CAT_PHOTO: Record<string, string> = { classicos: 'm07', autorais: 'g01', 'sem-alcool': 'g02', vinhos: 'm04', spirits: 'm06', bebidas: 'm01' }
 
 export function MenuHome({ go }: { go: Go }) {
   const { t, lang } = useI18n()
@@ -179,72 +179,45 @@ export function MenuHome({ go }: { go: Go }) {
   )
 }
 
-/* ───────────── gallery: one long wall of big photos that the page scroll pulls sideways ───────────── */
+/* ───────────── gallery: one mosaic of big photos at mixed sizes, scrolled like the rest of the page ───────────── */
 export function Gallery() {
   const { t } = useI18n()
   const [open, setOpen] = useState<number | null>(null)
-  const sec = useRef<HTMLElement>(null)
-  const track = useRef<HTMLDivElement>(null)
-  const bar = useRef<HTMLSpanElement>(null)
-  useEffect(() => {
-    const s = sec.current, tr = track.current
-    if (!s || !tr) return
-    const mq = matchMedia('(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)')
-    let dist = 0, raf = 0, pinned = false
-    const paint = () => {
-      raf = 0
-      if (!pinned) return
-      const span = s.offsetHeight - innerHeight
-      const p = span > 0 ? Math.min(1, Math.max(0, -s.getBoundingClientRect().top / span)) : 0
-      tr.style.transform = `translate3d(${-p * dist}px,0,0)`
-      if (bar.current) bar.current.style.transform = `scaleX(${p})`
-    }
-    const ask = () => { if (!raf) raf = requestAnimationFrame(paint) }
-    const measure = () => {
-      pinned = mq.matches
-      s.classList.toggle('gal-pinned', pinned)
-      if (!pinned) { s.style.height = ''; tr.style.transform = ''; return }
-      dist = Math.max(0, tr.scrollWidth - innerWidth)
-      s.style.height = `${innerHeight + dist * 0.62}px`
-      paint()
-    }
-    measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(tr)
-    addEventListener('resize', measure)
-    addEventListener('scroll', ask, { passive: true })
-    return () => { ro.disconnect(); removeEventListener('resize', measure); removeEventListener('scroll', ask); cancelAnimationFrame(raf) }
-  }, [])
   return (
-    <section id="galeria" ref={sec} className="gal bg-ink text-bone">
-      <div className="gal-pin">
-        <div ref={track} className="gal-track">
-          <div className="gal-intro">
+    <section id="galeria" className="gal bg-ink text-bone">
+      <div className="wrap">
+        <div className="gal-head">
+          <div>
             <p className="rv kicker text-amber">{t('gal.kicker')}</p>
             <h2 className="rv sec-h mt-3 font-display">{t('gal.title')}</h2>
-            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="rv btn btn-line mt-8">
-              {I.ig} {t('gal.ig')}
-            </a>
           </div>
-          {MEDIA.map((m, i) => (
-            <button key={m.n} type="button" className={`gal-item gal-${i % 3}`} style={{ aspectRatio: m.kind === 'img' ? `${m.w} / ${m.h}` : '9 / 16' }} onClick={() => setOpen(i)} aria-label={m.kind === 'img' ? `${t('gal.photo')} ${i + 1}` : t('gal.video')}>
-              {m.kind === 'img' ? (
-                <img src={`/img/${m.n}-600.webp`} srcSet={`/img/${m.n}-600.webp 600w, ${big(m)} ${m.w}w`} sizes="(min-width:1024px) 60vh, 78vw" width={m.w} height={m.h} loading="lazy" decoding="async" alt="" />
-              ) : (
-                <>
-                  <LazyVideo src={big(m)} poster={`/video/${m.n}.webp`} className="" />
-                  <span className="gal-play">{I.play}</span>
-                </>
-              )}
-              <span className="gal-num font-label">{String(i + 1).padStart(2, '0')}</span>
-            </button>
-          ))}
-          <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="gal-fim">
+          <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="rv gal-ig">
             <span className="font-display">@alavariumcocktailbar</span>
-            <span className="kicker mt-4 inline-flex items-center gap-3 text-amber">{t('gal.ig')} {I.arrow}</span>
+            <span className="kicker inline-flex items-center gap-3 text-amber">{I.ig} {t('gal.ig')} {I.arrow}</span>
           </a>
         </div>
-        <div className="gal-bar" aria-hidden="true"><span ref={bar} /></div>
+        <div className="mosaico">
+          {MEDIA.map((m, i) => (
+            <button
+              key={m.n}
+              type="button"
+              className={`rv mos ${m.wide ? 'mos-w' : 'mos-t'}`}
+              style={{ '--c': m.c, '--r': m.r, transitionDelay: `${(i % 3) * 70}ms` } as React.CSSProperties}
+              onClick={() => setOpen(i)}
+              aria-label={m.kind === 'img' ? `${t('gal.photo')} ${i + 1}` : t('gal.video')}
+            >
+              {m.kind === 'img' ? (
+                <img src={`/img/${m.n}-600.webp`} srcSet={`/img/${m.n}-600.webp 600w, ${big(m)} ${m.w}w`} sizes={`(min-width:1024px) ${Math.round(((m.c ?? 4) / 12) * 92)}vw, ${m.wide ? 100 : 50}vw`} width={m.w} height={m.h} loading="lazy" decoding="async" alt="" />
+              ) : (
+                <>
+                  <LazyVideo src={big(m)} poster={`/video/${m.n}.webp`} />
+                  <span className="mos-play">{I.play}</span>
+                </>
+              )}
+              <span className="mos-num font-label">{String(i + 1).padStart(2, '0')}</span>
+            </button>
+          ))}
+        </div>
       </div>
       {open !== null && <Lightbox i={open} set={setOpen} />}
     </section>

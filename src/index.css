@@ -222,30 +222,31 @@ html.js .rv.in { opacity: 1; transform: none; }
   }
   @media (min-width: 1900px) { .carta .pratos { grid-template-columns: 1fr 1fr; } }
 
-  /* ── gallery ── */
-  .gal { position: relative; padding: 5.5rem 0 4.5rem; }
-  .gal-track { display: flex; align-items: center; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 1.25rem; scrollbar-width: none; }
-  .gal-track::-webkit-scrollbar { display: none; }
-  .gal-intro { flex: none; width: 66vw; padding-right: 1rem; scroll-snap-align: start; }
-  .gal-item { position: relative; flex: none; height: 64svh; overflow: hidden; background: #1e1a16; scroll-snap-align: center; }
-  .gal-item img, .gal-item video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
-  @media (hover: hover) { .gal-item:hover img, .gal-item:hover video { transform: scale(1.05); } }
-  .gal-num { position: absolute; left: .9rem; top: .8rem; font-size: 12px; font-weight: 600; letter-spacing: .2em; color: #f3ecdf; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
-  .gal-play { position: absolute; right: .9rem; bottom: .9rem; display: flex; height: 44px; width: 44px; align-items: center; justify-content: center; border-radius: 99px; background: rgba(11,10,9,.72); color: #f3ecdf; }
-  .gal-fim { flex: none; display: flex; flex-direction: column; justify-content: center; width: 84vw; padding: 0 1.5rem; scroll-snap-align: center; }
-  .gal-fim .font-display { font-size: clamp(2rem, 4.4vw, 5rem); line-height: 1; font-style: italic; transition: color .4s; }
-  .gal-fim:hover .font-display { color: #e3a455; }
-  .gal-bar { display: none; }
-  .gal-pinned { padding: 0; }
-  .gal-pinned .gal-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-  .gal-pinned .gal-track { width: max-content; height: 100%; overflow: visible; scroll-snap-type: none; gap: 1.5vw; padding: 76px 4vw 0; will-change: transform; }
-  .gal-pinned .gal-intro { width: 31vw; min-width: 400px; padding-right: 3vw; }
-  .gal-pinned .gal-0 { height: 76vh; }
-  .gal-pinned .gal-1 { height: 56vh; margin-top: -13vh; }
-  .gal-pinned .gal-2 { height: 64vh; margin-top: 11vh; }
-  .gal-pinned .gal-fim { width: 38vw; padding: 0 4vw; }
-  .gal-pinned .gal-bar { display: block; position: absolute; left: 4vw; right: 4vw; bottom: 20px; height: 2px; background: rgba(243,236,223,.14); }
-  .gal-bar span { display: block; height: 100%; background: #e3a455; transform: scaleX(0); transform-origin: left; }
+  /* ── gallery: mosaic ── */
+  .gal { padding: 5.5rem 0 6rem; }
+  .gal-head { display: flex; flex-direction: column; gap: 1.6rem; margin-bottom: 2.6rem; }
+  .gal-ig { display: flex; flex-direction: column; gap: .5rem; }
+  .gal-ig .font-display { font-size: clamp(1.6rem, 2.6vw, 3rem); line-height: 1; font-style: italic; transition: color .4s; }
+  .gal-ig:hover .font-display { color: #e3a455; }
+  .mosaico { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 22vw; grid-auto-flow: dense; gap: 8px; }
+  .mos { position: relative; overflow: hidden; background: #1e1a16; grid-row: span 3; }
+  .mos-w { grid-column: span 2; grid-row: span 3; }
+  .mos img, .mos video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.22,1,.36,1), filter .6s; }
+  .mos::after { content: ''; position: absolute; inset: 0; border: 1px solid transparent; transition: border-color .45s, inset .45s; pointer-events: none; }
+  @media (hover: hover) {
+    .mosaico:hover .mos img, .mosaico:hover .mos video { filter: brightness(.72) saturate(.9); }
+    .mosaico .mos:hover img, .mosaico .mos:hover video { transform: scale(1.045); filter: none; }
+    .mos:hover::after { inset: 12px; border-color: rgba(243,236,223,.75); }
+  }
+  .mos-num { position: absolute; left: .85rem; top: .8rem; font-size: 12px; font-weight: 600; letter-spacing: .2em; color: #f3ecdf; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+  .mos-play { position: absolute; right: .9rem; bottom: .9rem; display: flex; height: 44px; width: 44px; align-items: center; justify-content: center; border-radius: 99px; background: rgba(11,10,9,.72); color: #f3ecdf; }
+  @media (min-width: 1024px) {
+    .gal { padding: 9rem 0 9rem; }
+    .gal-head { flex-direction: row; align-items: flex-end; justify-content: space-between; margin-bottom: 3.5rem; }
+    .gal-ig { align-items: flex-end; text-align: right; }
+    .mosaico { grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(96px, 7.6vw, 190px); grid-auto-flow: row; gap: 12px; }
+    .mos, .mos-w { grid-column: span var(--c); grid-row: span var(--r); }
+  }
 
   /* ── reviews ── */
   .rev { padding: 5.5rem 0; background: #e3a455; color: #0b0a09; }

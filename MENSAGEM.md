@@ -1,6 +1,6 @@
 # Alavarium · mensagem para o cliente (rascunho, nada enviado)
 
-Olá, boa tarde!
+Bom dia!
 
 Esperamos que esteja tudo bem por aí.
 

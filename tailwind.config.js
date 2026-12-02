@@ -8,7 +8,8 @@ export default {
         bone: '#f3ecdf', paper: '#e9dfcd', amber: '#e3a455', copper: '#b9682c', smoke: '#a69c8d',
       },
       fontFamily: {
-        display: ['"Playfair Display Variable"', 'Georgia', 'serif'],
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
+        label: ['"Josefin Sans Variable"', 'system-ui', 'sans-serif'],
         body: ['"Instrument Sans Variable"', 'system-ui', 'sans-serif'],
       },
     },

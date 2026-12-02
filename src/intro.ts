@@ -123,20 +123,22 @@ export async function playOpening(opts: { natal: boolean; lang: 'pt' | 'en'; tar
     lastAnim = ls[ls.length - 1]
   }
 
+  // The whole opening runs at this speed: short enough that nobody waits for the site.
+  root.getAnimations({ subtree: true }).forEach((an) => an.updatePlaybackRate(natal ? 2.4 : 2.3))
   await done(lastAnim)
-  await wait(natal ? 750 : 420)
+  await wait(natal ? 260 : 120)
 
   // Exit. The mark flies to its place in the hero, measured now, with the page still and the scroll locked.
   const hero = opts.target()
   const from = svg.getBoundingClientRect()
   const to = hero?.getBoundingClientRect()
-  root.querySelector('.ab-luz')?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, fill: 'forwards' })
+  root.querySelector('.ab-luz')?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, fill: 'forwards' })
   root.querySelector('.ab-festas')?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' })
   document.documentElement.classList.add('revelar')
   const out = natal
-    ? fundo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1000, easing: 'ease-in-out', fill: 'forwards' })
-    : fundo.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(116%)' }], { duration: 1150, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' })
-  if (!natal) fundo.querySelector('.ab-onda path')!.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-300px)' }], { duration: 1150, easing: 'linear' })
+    ? fundo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, easing: 'ease-in-out', fill: 'forwards' })
+    : fundo.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(116%)' }], { duration: 700, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'forwards' })
+  if (!natal) fundo.querySelector('.ab-onda path')!.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-300px)' }], { duration: 700, easing: 'linear' })
   let fly: Animation | null = null
   if (to && to.width > 0) {
     const s = to.width / from.width
@@ -144,7 +146,7 @@ export async function playOpening(opts: { natal: boolean; lang: 'pt' | 'en'; tar
     const b = box.getBoundingClientRect()
     fly = box.animate(
       [{ transform: 'none' }, { transform: `translate(${to.left - b.left - (from.left - b.left) * s}px,${to.top - b.top - (from.top - b.top) * s}px) scale(${s})` }],
-      { duration: 1000, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'forwards' },
+      { duration: 650, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'forwards' },
     )
   }
   await Promise.all([done(out), fly ? done(fly) : Promise.resolve()])

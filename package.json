@@ -3,10 +3,16 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "scripts": { "dev": "vite", "build": "tsc --noEmit && vite build", "preview": "vite preview" },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.1.0",
+    "@fontsource-variable/josefin-sans": "^5.3.0",
     "@fontsource-variable/playfair-display": "^5.1.0",
+    "@fontsource/instrument-serif": "^5.3.0",
     "framer-motion": "^11.18.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
